@@ -159,6 +159,75 @@
       "used_by": [
         "dark"
       ]
+    },
+    {
+      "id": "burst-input",
+      "path": "domain/burst-input.js",
+      "responsibility": "参与连拍候选按最差及平均损失排序",
+      "used_by": [
+        "burst_rank",
+        "burst_partition"
+      ]
+    },
+    {
+      "id": "burst-search",
+      "path": "domain/burst-search.js",
+      "responsibility": "参与连拍候选按最差及平均损失排序",
+      "used_by": [
+        "burst_rank",
+        "burst_jitter"
+      ]
+    },
+    {
+      "id": "burst-candidate",
+      "path": "domain/burst-candidate.js",
+      "responsibility": "参与连拍候选按最差及平均损失排序",
+      "used_by": [
+        "burst_rank",
+        "burst_period",
+        "burst_jitter"
+      ]
+    },
+    {
+      "id": "burst-metrics",
+      "path": "domain/burst-metrics.js",
+      "responsibility": "参与连拍候选按最差及平均损失排序",
+      "used_by": [
+        "burst_rank",
+        "burst_zero",
+        "burst_period",
+        "burst_jitter"
+      ]
+    },
+    {
+      "id": "zone-rows",
+      "path": "domain/zone-rows.js",
+      "responsibility": "参与全黑分区保持环境光",
+      "used_by": [
+        "burst_zero",
+        "burst_partition",
+        "burst_period",
+        "burst_jitter"
+      ]
+    },
+    {
+      "id": "zone-compose",
+      "path": "domain/zone-compose.js",
+      "responsibility": "参与全黑分区保持环境光",
+      "used_by": [
+        "burst_zero",
+        "burst_partition",
+        "burst_period"
+      ]
+    },
+    {
+      "id": "study",
+      "path": "domain/study.js",
+      "responsibility": "参与全黑分区保持环境光",
+      "used_by": [
+        "burst_zero",
+        "burst_partition"
+      ]
     }
   ],
   "workflows": [
@@ -341,6 +410,96 @@
         "rows",
         "bands"
       ]
+    },
+    {
+      "id": "burst_rank",
+      "name": "连拍候选按最差及平均损失排序",
+      "entry": "进阶示例 JSON / POST 计算接口",
+      "success": "连拍候选按最差及平均损失排序",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js burst_rank",
+      "steps": [
+        "以进阶示例进入 run",
+        "使用 burst-input、burst-search、burst-candidate、burst-metrics 核对连拍候选按最差及平均损失排序"
+      ],
+      "module_ids": [
+        "burst-input",
+        "burst-search",
+        "burst-candidate",
+        "burst-metrics"
+      ]
+    },
+    {
+      "id": "burst_zero",
+      "name": "全黑分区保持环境光",
+      "entry": "进阶示例 JSON / POST 计算接口",
+      "success": "全黑分区保持环境光",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js burst_zero",
+      "steps": [
+        "以进阶示例进入 run",
+        "使用 zone-rows、burst-metrics、zone-compose、study 核对全黑分区保持环境光"
+      ],
+      "module_ids": [
+        "zone-rows",
+        "burst-metrics",
+        "zone-compose",
+        "study"
+      ]
+    },
+    {
+      "id": "burst_partition",
+      "name": "横向分区必须完整覆盖画幅",
+      "entry": "进阶示例 JSON / POST 计算接口",
+      "success": "横向分区必须完整覆盖画幅",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js burst_partition",
+      "steps": [
+        "以进阶示例进入 run",
+        "使用 burst-input、zone-rows、zone-compose、study 核对横向分区必须完整覆盖画幅"
+      ],
+      "module_ids": [
+        "burst-input",
+        "zone-rows",
+        "zone-compose",
+        "study"
+      ]
+    },
+    {
+      "id": "burst_period",
+      "name": "整数周期曝光消除异步差异",
+      "entry": "进阶示例 JSON / POST 计算接口",
+      "success": "整数周期曝光消除异步差异",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js burst_period",
+      "steps": [
+        "以进阶示例进入 run",
+        "使用 zone-rows、burst-metrics、burst-candidate、zone-compose 核对整数周期曝光消除异步差异"
+      ],
+      "module_ids": [
+        "zone-rows",
+        "burst-metrics",
+        "burst-candidate",
+        "zone-compose"
+      ]
+    },
+    {
+      "id": "burst_jitter",
+      "name": "抖动风险与零抖动对比",
+      "entry": "进阶示例 JSON / POST 计算接口",
+      "success": "抖动风险与零抖动对比",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js burst_jitter",
+      "steps": [
+        "以进阶示例进入 run",
+        "使用 burst-candidate、burst-search、burst-metrics、zone-rows 核对抖动风险与零抖动对比"
+      ],
+      "module_ids": [
+        "burst-candidate",
+        "burst-search",
+        "burst-metrics",
+        "zone-rows"
+      ]
     }
   ],
   "complexity": {
@@ -394,6 +553,31 @@
         "id": "sweep",
         "workflow_id": "sweep",
         "description": "相位比较以当前实验为起点"
+      },
+      {
+        "id": "burst_rank",
+        "workflow_id": "burst_rank",
+        "description": "连拍候选按最差及平均损失排序"
+      },
+      {
+        "id": "burst_zero",
+        "workflow_id": "burst_zero",
+        "description": "全黑分区保持环境光"
+      },
+      {
+        "id": "burst_partition",
+        "workflow_id": "burst_partition",
+        "description": "横向分区必须完整覆盖画幅"
+      },
+      {
+        "id": "burst_period",
+        "workflow_id": "burst_period",
+        "description": "整数周期曝光消除异步差异"
+      },
+      {
+        "id": "burst_jitter",
+        "workflow_id": "burst_jitter",
+        "description": "抖动风险与零抖动对比"
       }
     ]
   }

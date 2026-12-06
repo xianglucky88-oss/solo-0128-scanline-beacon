@@ -1,7 +1,27 @@
+import { studyDemo } from '../domain/study-demo.js';
 import assert from 'node:assert/strict';
 import { demo } from '../domain/demo.js';
 import { run } from '../domain/run.js';
 const checks = {
+  burst_rank() {
+    const x=studyDemo(); const o=run(x); assert.equal(o.study.candidates.length,x.study.steps); assert.ok(o.study.candidates.every(c=>c.worst>=o.study.selected.worst)); assert.equal(o.study.selected.frames.length,x.study.count);
+    x.camera.trigger=100; const boundary=run(x);
+    assert.ok(boundary.study.candidates.every(c=>c.trigger<=100));
+    x.camera.trigger=boundary.study.selected.trigger; assert.doesNotThrow(()=>run(x));
+  },
+  burst_zero() {
+    const x=studyDemo(); for(const z of x.study.zones)z.panel.duty=0; const o=run(x); assert.equal(o.study.selected.worst,0); assert.deepEqual(o.rgb,o.reference);
+  },
+  burst_partition() {
+    const x=studyDemo(); x.study.zones[1].end=x.frame.width-1; assert.throws(()=>run(x),/覆盖/);
+  },
+  burst_period() {
+    const x=studyDemo(); for(const z of x.study.zones)z.panel={...x.panel,hz:1000}; x.camera.exposure=10; const o=run(x); assert.ok(o.study.selected.worst<1e-10); assert.deepEqual(o.rgb,o.reference);
+  },
+  burst_jitter() {
+    const x=studyDemo(); const a=run(x); x.study.jitter=0; const b=run(x); assert.ok(a.study.selected.worst>=b.study.selected.worst); assert.ok(b.study.selected.frames.every(f=>f.worstJitter===0));
+  },
+
   flicker() {
     const y=run(demo());
     assert.ok(y.bands.range>.05);

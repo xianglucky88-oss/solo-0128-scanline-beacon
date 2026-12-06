@@ -1,3 +1,4 @@
+import { mountStudy, paintStudy } from './study-view.js';
 import { demo } from '../domain/demo.js';
 import { handles } from './handles.js';
 import { readEditor, updateEditor, imported } from './editor.js';
@@ -22,6 +23,7 @@ async function submit(proposed, replace = false) {
     session.accept(value);
     status(paint(ui, value));
     showRows(ui.evidence, value.rows);
+    paintStudy(value.study);
     ui.save.disabled = false;
     ui.asset.disabled = false;
   } catch (error) {
@@ -41,4 +43,5 @@ ui.import.addEventListener('change', async () => {
 ui.save.addEventListener('click', () => saveInput(session.read().input, spec.slug));
 ui.asset.addEventListener('click', () => saveAsset(ui, session.read()));
 mount(ui, () => session.read(), input => submit(input, true));
+mountStudy(input => submit(input, true));
 await submit(demo(), true);

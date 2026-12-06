@@ -11,4 +11,6 @@ for (const directory of ['domain', 'server', 'web', 'tools']) {
 const { run } = await import('../domain/run.js');
 const { demo } = await import('../domain/demo.js');
 run(demo());
+const { studyDemo } = await import('../domain/study-demo.js');
+run(studyDemo());
 console.log('构建检查通过，示例输入可执行');

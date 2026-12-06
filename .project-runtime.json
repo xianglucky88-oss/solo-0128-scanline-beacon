@@ -51,6 +51,26 @@
     {
       "workflow_id": "sweep",
       "command": "node tools/check.js sweep"
+    },
+    {
+      "workflow_id": "burst_rank",
+      "command": "node tools/check.js burst_rank"
+    },
+    {
+      "workflow_id": "burst_zero",
+      "command": "node tools/check.js burst_zero"
+    },
+    {
+      "workflow_id": "burst_partition",
+      "command": "node tools/check.js burst_partition"
+    },
+    {
+      "workflow_id": "burst_period",
+      "command": "node tools/check.js burst_period"
+    },
+    {
+      "workflow_id": "burst_jitter",
+      "command": "node tools/check.js burst_jitter"
     }
   ]
 }

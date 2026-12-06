@@ -22,3 +22,15 @@
 - 相位比较以当前实验为起点。参见 `node tools/check.js sweep`。
 
 自动化测试套件暂缓，随仓提供有界的生产流程检查命令。
+
+## 分区连拍相位规划
+
+横向连续分区独立设置刷新率、相位和扫描顺序；对候选触发、连拍时刻和三个抖动采样点进行周期积分。按最差损失与平均损失排序，损失包含条纹差、拼缝差、暗区比例及理想曝光偏差。输出推荐候选以及最差采样帧的实际成像和分区裁切计数。抖动极值以离散采样估计。
+
+页面点击“载入进阶示例”，也可从 `GET /api/scanline-beacon/study-demo` 获取配置，再交由原计算接口。`study` 为可选参数。
+
+- 连拍候选按最差及平均损失排序。参见 `node tools/check.js burst_rank`。
+- 全黑分区保持环境光。参见 `node tools/check.js burst_zero`。
+- 横向分区必须完整覆盖画幅。参见 `node tools/check.js burst_partition`。
+- 整数周期曝光消除异步差异。参见 `node tools/check.js burst_period`。
+- 抖动风险与零抖动对比。参见 `node tools/check.js burst_jitter`。
