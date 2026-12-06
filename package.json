@@ -1,0 +1,14 @@
+{
+  "name": "solo-0128-scanline-beacon",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build.js",
+    "check": "node tools/check.js",
+    "start": "node server/main.js"
+  }
+}

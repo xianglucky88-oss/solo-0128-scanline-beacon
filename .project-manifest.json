@@ -1,0 +1,400 @@
+{
+  "project_shape": "fullstack",
+  "name": "频闪条纹台",
+  "modules": [
+    {
+      "id": "bands",
+      "path": "domain/bands.js",
+      "responsibility": "参与整周期曝光精确均匀、熄屏时无亮灯覆盖、相位比较以当前实验为起点",
+      "used_by": [
+        "fullperiod",
+        "dark",
+        "sweep"
+      ]
+    },
+    {
+      "id": "camera",
+      "path": "domain/camera.js",
+      "responsibility": "参与反向读出改变逐行曝光、全局快门无读出起点差、无相机增益只剩环境光",
+      "used_by": [
+        "readout",
+        "global",
+        "gain"
+      ]
+    },
+    {
+      "id": "compose",
+      "path": "domain/compose.js",
+      "responsibility": "参与短曝光条纹预测、无相机增益只剩环境光",
+      "used_by": [
+        "flicker",
+        "gain"
+      ]
+    },
+    {
+      "id": "demo",
+      "path": "domain/demo.js",
+      "responsibility": "提供完整本地示例输入",
+      "used_by": []
+    },
+    {
+      "id": "exposure",
+      "path": "domain/exposure.js",
+      "responsibility": "参与整周期曝光精确均匀、相隔整周期的触发等价、全局快门无读出起点差",
+      "used_by": [
+        "fullperiod",
+        "phase",
+        "global"
+      ]
+    },
+    {
+      "id": "frame",
+      "path": "domain/frame.js",
+      "responsibility": "参与拒绝超过墙面高度的扫描组数",
+      "used_by": [
+        "groups"
+      ]
+    },
+    {
+      "id": "group",
+      "path": "domain/group.js",
+      "responsibility": "参与显示反向改变首行组别",
+      "used_by": [
+        "scan"
+      ]
+    },
+    {
+      "id": "input",
+      "path": "domain/input.js",
+      "responsibility": "参与拒绝超过墙面高度的扫描组数",
+      "used_by": [
+        "groups"
+      ]
+    },
+    {
+      "id": "order",
+      "path": "domain/order.js",
+      "responsibility": "参与反向读出改变逐行曝光",
+      "used_by": [
+        "readout"
+      ]
+    },
+    {
+      "id": "panel",
+      "path": "domain/panel.js",
+      "responsibility": "参与显示反向改变首行组别、拒绝超过墙面高度的扫描组数",
+      "used_by": [
+        "scan",
+        "groups"
+      ]
+    },
+    {
+      "id": "periodic",
+      "path": "domain/periodic.js",
+      "responsibility": "参与短曝光条纹预测、整周期曝光精确均匀、熄屏时无亮灯覆盖、相隔整周期的触发等价",
+      "used_by": [
+        "flicker",
+        "fullperiod",
+        "dark",
+        "phase"
+      ]
+    },
+    {
+      "id": "phase-sweep",
+      "path": "domain/phase-sweep.js",
+      "responsibility": "参与相位比较以当前实验为起点",
+      "used_by": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "row",
+      "path": "domain/row.js",
+      "responsibility": "参与短曝光条纹预测、反向读出改变逐行曝光",
+      "used_by": [
+        "flicker",
+        "readout"
+      ]
+    },
+    {
+      "id": "rows",
+      "path": "domain/rows.js",
+      "responsibility": "参与相隔整周期的触发等价、全局快门无读出起点差、显示反向改变首行组别、相位比较以当前实验为起点",
+      "used_by": [
+        "phase",
+        "global",
+        "scan",
+        "sweep"
+      ]
+    },
+    {
+      "id": "run",
+      "path": "domain/run.js",
+      "responsibility": "装配并执行业务流程",
+      "used_by": [
+        "flicker",
+        "fullperiod",
+        "dark",
+        "phase",
+        "readout",
+        "global",
+        "scan",
+        "groups",
+        "gain",
+        "sweep"
+      ]
+    },
+    {
+      "id": "sensor",
+      "path": "domain/sensor.js",
+      "responsibility": "参与无相机增益只剩环境光",
+      "used_by": [
+        "gain"
+      ]
+    },
+    {
+      "id": "slot",
+      "path": "domain/slot.js",
+      "responsibility": "参与熄屏时无亮灯覆盖",
+      "used_by": [
+        "dark"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "flicker",
+      "name": "短曝光条纹预测",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "短曝光条纹预测",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js flicker",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 row、periodic、compose 完成业务求解并核对 短曝光条纹预测"
+      ],
+      "module_ids": [
+        "run",
+        "row",
+        "periodic",
+        "compose"
+      ]
+    },
+    {
+      "id": "fullperiod",
+      "name": "整周期曝光精确均匀",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "整周期曝光精确均匀",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js fullperiod",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 exposure、periodic、bands 完成业务求解并核对 整周期曝光精确均匀"
+      ],
+      "module_ids": [
+        "run",
+        "exposure",
+        "periodic",
+        "bands"
+      ]
+    },
+    {
+      "id": "dark",
+      "name": "熄屏时无亮灯覆盖",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "熄屏时无亮灯覆盖",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js dark",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 slot、periodic、bands 完成业务求解并核对 熄屏时无亮灯覆盖"
+      ],
+      "module_ids": [
+        "run",
+        "slot",
+        "periodic",
+        "bands"
+      ]
+    },
+    {
+      "id": "phase",
+      "name": "相隔整周期的触发等价",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "相隔整周期的触发等价",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js phase",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 exposure、periodic、rows 完成业务求解并核对 相隔整周期的触发等价"
+      ],
+      "module_ids": [
+        "run",
+        "exposure",
+        "periodic",
+        "rows"
+      ]
+    },
+    {
+      "id": "readout",
+      "name": "反向读出改变逐行曝光",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "反向读出改变逐行曝光",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js readout",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 camera、order、row 完成业务求解并核对 反向读出改变逐行曝光"
+      ],
+      "module_ids": [
+        "run",
+        "camera",
+        "order",
+        "row"
+      ]
+    },
+    {
+      "id": "global",
+      "name": "全局快门无读出起点差",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "全局快门无读出起点差",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js global",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 camera、exposure、rows 完成业务求解并核对 全局快门无读出起点差"
+      ],
+      "module_ids": [
+        "run",
+        "camera",
+        "exposure",
+        "rows"
+      ]
+    },
+    {
+      "id": "scan",
+      "name": "显示反向改变首行组别",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "显示反向改变首行组别",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js scan",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 panel、group、rows 完成业务求解并核对 显示反向改变首行组别"
+      ],
+      "module_ids": [
+        "run",
+        "panel",
+        "group",
+        "rows"
+      ]
+    },
+    {
+      "id": "groups",
+      "name": "拒绝超过墙面高度的扫描组数",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "拒绝超过墙面高度的扫描组数",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js groups",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 frame、panel、input 完成业务求解并核对 拒绝超过墙面高度的扫描组数"
+      ],
+      "module_ids": [
+        "run",
+        "frame",
+        "panel",
+        "input"
+      ]
+    },
+    {
+      "id": "gain",
+      "name": "无相机增益只剩环境光",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "无相机增益只剩环境光",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js gain",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 camera、sensor、compose 完成业务求解并核对 无相机增益只剩环境光"
+      ],
+      "module_ids": [
+        "run",
+        "camera",
+        "sensor",
+        "compose"
+      ]
+    },
+    {
+      "id": "sweep",
+      "name": "相位比较以当前实验为起点",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "相位比较以当前实验为起点",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js sweep",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 phase-sweep、rows、bands 完成业务求解并核对 相位比较以当前实验为起点"
+      ],
+      "module_ids": [
+        "run",
+        "phase-sweep",
+        "rows",
+        "bands"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      {
+        "id": "flicker",
+        "workflow_id": "flicker",
+        "description": "短曝光条纹预测"
+      },
+      {
+        "id": "fullperiod",
+        "workflow_id": "fullperiod",
+        "description": "整周期曝光精确均匀"
+      },
+      {
+        "id": "dark",
+        "workflow_id": "dark",
+        "description": "熄屏时无亮灯覆盖"
+      },
+      {
+        "id": "phase",
+        "workflow_id": "phase",
+        "description": "相隔整周期的触发等价"
+      },
+      {
+        "id": "readout",
+        "workflow_id": "readout",
+        "description": "反向读出改变逐行曝光"
+      },
+      {
+        "id": "global",
+        "workflow_id": "global",
+        "description": "全局快门无读出起点差"
+      },
+      {
+        "id": "scan",
+        "workflow_id": "scan",
+        "description": "显示反向改变首行组别"
+      },
+      {
+        "id": "groups",
+        "workflow_id": "groups",
+        "description": "拒绝超过墙面高度的扫描组数"
+      },
+      {
+        "id": "gain",
+        "workflow_id": "gain",
+        "description": "无相机增益只剩环境光"
+      },
+      {
+        "id": "sweep",
+        "workflow_id": "sweep",
+        "description": "相位比较以当前实验为起点"
+      }
+    ]
+  }
+}

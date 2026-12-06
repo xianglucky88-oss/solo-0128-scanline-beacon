@@ -1,0 +1,56 @@
+{
+  "project_shape": "fullstack",
+  "language": "JavaScript",
+  "platforms": [
+    "Linux"
+  ],
+  "runtime": "Node.js 20+",
+  "source_extensions": [
+    ".js"
+  ],
+  "build_command": "npm run build",
+  "run_command": "npm start",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "flicker",
+      "command": "node tools/check.js flicker"
+    },
+    {
+      "workflow_id": "fullperiod",
+      "command": "node tools/check.js fullperiod"
+    },
+    {
+      "workflow_id": "dark",
+      "command": "node tools/check.js dark"
+    },
+    {
+      "workflow_id": "phase",
+      "command": "node tools/check.js phase"
+    },
+    {
+      "workflow_id": "readout",
+      "command": "node tools/check.js readout"
+    },
+    {
+      "workflow_id": "global",
+      "command": "node tools/check.js global"
+    },
+    {
+      "workflow_id": "scan",
+      "command": "node tools/check.js scan"
+    },
+    {
+      "workflow_id": "groups",
+      "command": "node tools/check.js groups"
+    },
+    {
+      "workflow_id": "gain",
+      "command": "node tools/check.js gain"
+    },
+    {
+      "workflow_id": "sweep",
+      "command": "node tools/check.js sweep"
+    }
+  ]
+}
