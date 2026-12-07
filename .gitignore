@@ -1,8 +1,33 @@
+# Dependencies, generated builds, and test output
 node_modules/
 dist/
+/build/
+/out/
 coverage/
-*.log
-.DS_Store
+.nyc_output/
+*.tsbuildinfo
+*.node
+*.o
+*.a
+*.so
+*.dll
+*.exe
+
+# Local environment and tooling state
 .env
 .env.*
+.envrc
+.direnv/
+.venv/
+.cache/
 !.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+!.env.*.sample
+!.env.*.template
+
+# Logs and OS metadata
+*.log
+.DS_Store
+Thumbs.db
