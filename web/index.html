@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>频闪条纹台</title><link rel="stylesheet" href="/web/style.css"></head>
-<body><header><h1>频闪条纹台</h1><p>用 LED 墙的扫描行组、PWM 和摄像机读出参数，预判画面中的曝光明暗条纹。</p></header>
+<body><header><h1>频闪条纹台</h1><p>用 LED 墙的扫描行组、PWM 和摄像机读出参数，预判画面中的曝光明暗条纹。</p><p><a href="/web/precharge.html" style="color:var(--accent)">共轨预充档签发（最低预充档 · 共轨/拆轨图）→</a></p></header>
 <main><section aria-labelledby="output"><h2 id="output">镜头取景</h2><div id="controls"></div><canvas id="preview" width="720" height="330" role="img" aria-label="镜头取景"></canvas><div id="view"></div><p id="state" role="status" aria-live="polite"></p><button id="asset" disabled>导出当前 PNG</button></section>
 <section aria-labelledby="settings"><h2 id="settings">屏体与相机</h2><textarea id="editor" spellcheck="false" aria-labelledby="settings"></textarea><div class="actions"><button class="primary" id="apply">应用</button><button id="example">载入示例</button><button id="study-example">载入进阶示例</button><label class="file">导入 JSON<input type="file" id="import" accept=".json,application/json"></label><button id="save" disabled>保存 JSON</button></div></section>
 <section class="wide" aria-labelledby="details"><h2 id="details">过程记录</h2><div id="evidence"></div></section><section class="wide" id="study-report" hidden><h2>进阶实验结果</h2><p id="study-summary"></p><div id="study-evidence"></div></section></main><script type="module" src="/web/app.js"></script></body></html>

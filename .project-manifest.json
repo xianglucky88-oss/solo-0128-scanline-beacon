@@ -228,6 +228,30 @@
         "burst_zero",
         "burst_partition"
       ]
+    },
+    {
+      "id": "rail",
+      "path": "domain/rail.js",
+      "responsibility": "共轨电量连续变化与边界钳制、净供耗反向离开边界、各色门槛至满电线性倍率、逐行曝光内真实发光解析积分",
+      "used_by": [
+        "precharge"
+      ]
+    },
+    {
+      "id": "precharge-order",
+      "path": "domain/precharge-order.js",
+      "responsibility": "提供固定机位共轨预充签发官方工单（上电时刻、容量、恒定补给、离散档、门槛、下降量、拆轨分区初值、验收点）",
+      "used_by": [
+        "precharge"
+      ]
+    },
+    {
+      "id": "precharge",
+      "path": "domain/precharge.js",
+      "responsibility": "工单校验、逐档共轨模拟与成像、各区独立拆轨对照、验收点逐色编码前差值判定、最低合格档选择与边界等价档组",
+      "used_by": [
+        "precharge"
+      ]
     }
   ],
   "workflows": [
@@ -500,6 +524,24 @@
         "burst-metrics",
         "zone-rows"
       ]
+    },
+    {
+      "id": "precharge",
+      "name": "共轨预充档最低档签发",
+      "entry": "node tools/precharge.js 交付图像与 decision.json；POST /api/scanline-beacon/precharge",
+      "success": "签发满足验收点逐色下降量的最低离散预充档，并交付共轨图与各区拆轨图",
+      "failure": "工单无效返回 422；最高档仍失败时 status=no-passing-tier 且保留各档已开图",
+      "verification": "node tools/check.js precharge",
+      "steps": [
+        "以官方工单（固定 demo 镜头）交给 precharge 领域入口",
+        "rail 模拟共轨与各区独立电源电量轨迹并逐行积分真实发光",
+        "precharge 逐档验收、选择最低合格档，precharge-deliver 写出 PNG 与证据"
+      ],
+      "module_ids": [
+        "rail",
+        "precharge-order",
+        "precharge"
+      ]
     }
   ],
   "complexity": {
@@ -578,6 +620,11 @@
         "id": "burst_jitter",
         "workflow_id": "burst_jitter",
         "description": "抖动风险与零抖动对比"
+      },
+      {
+        "id": "precharge",
+        "workflow_id": "precharge",
+        "description": "固定机位共轨 LED 墙按验收点下降量签发最低离散预充档，交付共轨与各区拆轨图"
       }
     ]
   }

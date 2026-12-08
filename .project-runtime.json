@@ -71,6 +71,10 @@
     {
       "workflow_id": "burst_jitter",
       "command": "node tools/check.js burst_jitter"
+    },
+    {
+      "workflow_id": "precharge",
+      "command": "node tools/check.js precharge"
     }
   ]
 }

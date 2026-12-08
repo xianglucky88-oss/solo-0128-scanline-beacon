@@ -1,0 +1,1191 @@
+{
+  "orderId": "WO-RAIL-PRECHARGE-0128",
+  "title": "固定机位共轨 LED 墙最低预充档签发",
+  "date": "2026-12-08",
+  "width": 140,
+  "height": 92,
+  "decline": 0.25,
+  "thresholds": [
+    20,
+    40,
+    60
+  ],
+  "powerOn": -20,
+  "capacity": 100,
+  "supply": 17,
+  "load": 20,
+  "status": "issued",
+  "selected": {
+    "index": 4,
+    "level": 80
+  },
+  "selectedLabel": "第 5 档（预充 80 / 容量 100）",
+  "tieGroups": [
+    [
+      {
+        "index": 4,
+        "level": 80
+      },
+      {
+        "index": 5,
+        "level": 100
+      }
+    ]
+  ],
+  "acceptance": [
+    {
+      "id": "AC-1",
+      "note": "暖黄带强 R 行组全亮重合",
+      "x": 17,
+      "y": 17
+    },
+    {
+      "id": "AC-2",
+      "note": "朱红带强 R 行组全亮重合",
+      "x": 52,
+      "y": 29
+    },
+    {
+      "id": "AC-3",
+      "note": "青碧带强 G 行组全亮重合",
+      "x": 87,
+      "y": 42
+    },
+    {
+      "id": "AC-4",
+      "note": "靛蓝带强 B 行组全亮重合",
+      "x": 122,
+      "y": 67
+    }
+  ],
+  "levels": [
+    {
+      "index": 0,
+      "level": 0,
+      "pass": false,
+      "maxDelta": 2.55253324,
+      "worst": {
+        "point": "AC-4",
+        "channel": "B",
+        "delta": 2.55253324
+      },
+      "checks": [
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "R",
+          "split": 1.95803399,
+          "common": 0.04615644,
+          "delta": 1.91187755
+        },
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "G",
+          "split": 1.68547964,
+          "common": 0.018,
+          "delta": 1.66747964
+        },
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "B",
+          "split": 0.9476263,
+          "common": 0.018,
+          "delta": 0.9296263
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "R",
+          "split": 1.64551095,
+          "common": 0.05088369,
+          "delta": 1.59462726
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "G",
+          "split": 0.58836085,
+          "common": 0.018,
+          "delta": 0.57036085
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "B",
+          "split": 0.31340583,
+          "common": 0.018,
+          "delta": 0.29540583
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "R",
+          "split": 0.36326029,
+          "common": 0.02743227,
+          "delta": 0.33582802
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "G",
+          "split": 1.7433189,
+          "common": 0.018,
+          "delta": 1.7253189
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "B",
+          "split": 1.58050749,
+          "common": 0.018,
+          "delta": 1.56250749
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "R",
+          "split": 0.49741857,
+          "common": 0.03723677,
+          "delta": 0.4601818
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "G",
+          "split": 1.10938744,
+          "common": 0.018,
+          "delta": 1.09138744
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "B",
+          "split": 2.57053324,
+          "common": 0.018,
+          "delta": 2.55253324
+        }
+      ],
+      "evidence": {
+        "endCharge": 24.370909,
+        "boundaryEventCount": 0,
+        "boundaryEvents": [],
+        "chargeAtAcceptance": [
+          21.057163,
+          21.514745,
+          22.154615,
+          23.105415
+        ],
+        "segmentCount": 427
+      }
+    },
+    {
+      "index": 1,
+      "level": 20,
+      "pass": false,
+      "maxDelta": 2.55253324,
+      "worst": {
+        "point": "AC-4",
+        "channel": "B",
+        "delta": 2.55253324
+      },
+      "checks": [
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "R",
+          "split": 1.95803399,
+          "common": 0.5290118,
+          "delta": 1.42902219
+        },
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "G",
+          "split": 1.68547964,
+          "common": 0.04686753,
+          "delta": 1.63861211
+        },
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "B",
+          "split": 0.9476263,
+          "common": 0.018,
+          "delta": 0.9296263
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "R",
+          "split": 1.64551095,
+          "common": 0.45595514,
+          "delta": 1.18955581
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "G",
+          "split": 0.58836085,
+          "common": 0.03220489,
+          "delta": 0.55615596
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "B",
+          "split": 0.31340583,
+          "common": 0.018,
+          "delta": 0.29540583
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "R",
+          "split": 0.36326029,
+          "common": 0.11336415,
+          "delta": 0.24989613
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "G",
+          "split": 1.7433189,
+          "common": 0.07734468,
+          "delta": 1.66597422
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "B",
+          "split": 1.58050749,
+          "common": 0.018,
+          "delta": 1.56250749
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "R",
+          "split": 0.49741857,
+          "common": 0.15655933,
+          "delta": 0.34085923
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "G",
+          "split": 1.10938744,
+          "common": 0.07418532,
+          "delta": 1.03520212
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "B",
+          "split": 2.57053324,
+          "common": 0.018,
+          "delta": 2.55253324
+        }
+      ],
+      "evidence": {
+        "endCharge": 44.248182,
+        "boundaryEventCount": 0,
+        "boundaryEvents": [],
+        "chargeAtAcceptance": [
+          40.934436,
+          41.392018,
+          42.031888,
+          42.982687
+        ],
+        "segmentCount": 427
+      }
+    },
+    {
+      "index": 2,
+      "level": 40,
+      "pass": false,
+      "maxDelta": 2.35519943,
+      "worst": {
+        "point": "AC-4",
+        "channel": "B",
+        "delta": 2.35519943
+      },
+      "checks": [
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "R",
+          "split": 1.95803399,
+          "common": 1.01484842,
+          "delta": 0.94318556
+        },
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "G",
+          "split": 1.68547964,
+          "common": 0.60396019,
+          "delta": 1.08151944
+        },
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "B",
+          "split": 0.9476263,
+          "common": 0.04216816,
+          "delta": 0.90545814
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "R",
+          "split": 1.64551095,
+          "common": 0.8635276,
+          "delta": 0.78198335
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "G",
+          "split": 0.58836085,
+          "common": 0.22275825,
+          "delta": 0.36560261
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "B",
+          "split": 0.31340583,
+          "common": 0.02904825,
+          "delta": 0.28435758
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "R",
+          "split": 0.36326029,
+          "common": 0.1998266,
+          "delta": 0.16343368
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "G",
+          "split": 1.7433189,
+          "common": 0.65376102,
+          "delta": 1.08955788
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "B",
+          "split": 1.58050749,
+          "common": 0.09870877,
+          "delta": 1.48179872
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "R",
+          "split": 0.49741857,
+          "common": 0.27661862,
+          "delta": 0.22079995
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "G",
+          "split": 1.10938744,
+          "common": 0.43880983,
+          "delta": 0.67057761
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "B",
+          "split": 2.57053324,
+          "common": 0.21533381,
+          "delta": 2.35519943
+        }
+      ],
+      "evidence": {
+        "endCharge": 64.248182,
+        "boundaryEventCount": 0,
+        "boundaryEvents": [],
+        "chargeAtAcceptance": [
+          60.934436,
+          61.392018,
+          62.031888,
+          62.982687
+        ],
+        "segmentCount": 427
+      }
+    },
+    {
+      "index": 3,
+      "level": 60,
+      "pass": false,
+      "maxDelta": 1.07456701,
+      "worst": {
+        "point": "AC-4",
+        "channel": "B",
+        "delta": 1.07456701
+      },
+      "checks": [
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "R",
+          "split": 1.95803399,
+          "common": 1.50068505,
+          "delta": 0.45734893
+        },
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "G",
+          "split": 1.68547964,
+          "common": 1.16105286,
+          "delta": 0.52442678
+        },
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "B",
+          "split": 0.9476263,
+          "common": 0.50857133,
+          "delta": 0.43905498
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "R",
+          "split": 1.64551095,
+          "common": 1.27110007,
+          "delta": 0.37441089
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "G",
+          "split": 0.58836085,
+          "common": 0.41331161,
+          "delta": 0.17504925
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "B",
+          "split": 0.31340583,
+          "common": 0.17725641,
+          "delta": 0.13614941
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "R",
+          "split": 0.36326029,
+          "common": 0.28628905,
+          "delta": 0.07697123
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "G",
+          "split": 1.7433189,
+          "common": 1.23017736,
+          "delta": 0.51314154
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "B",
+          "split": 1.58050749,
+          "common": 0.88263499,
+          "delta": 0.6978725
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "R",
+          "split": 0.49741857,
+          "common": 0.39667791,
+          "delta": 0.10074066
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "G",
+          "split": 1.10938744,
+          "common": 0.80343433,
+          "delta": 0.30595311
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "B",
+          "split": 2.57053324,
+          "common": 1.49596622,
+          "delta": 1.07456701
+        }
+      ],
+      "evidence": {
+        "endCharge": 84.248182,
+        "boundaryEventCount": 0,
+        "boundaryEvents": [],
+        "chargeAtAcceptance": [
+          80.934436,
+          81.392018,
+          82.031888,
+          82.982687
+        ],
+        "segmentCount": 427
+      }
+    },
+    {
+      "index": 4,
+      "level": 80,
+      "pass": true,
+      "maxDelta": 0,
+      "worst": {
+        "point": "AC-1",
+        "channel": "R",
+        "delta": 0
+      },
+      "checks": [
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "R",
+          "split": 1.95803399,
+          "common": 1.95803399,
+          "delta": 0
+        },
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "G",
+          "split": 1.68547964,
+          "common": 1.68547964,
+          "delta": 0
+        },
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "B",
+          "split": 0.9476263,
+          "common": 0.9476263,
+          "delta": 0
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "R",
+          "split": 1.64551095,
+          "common": 1.64551095,
+          "delta": 0
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "G",
+          "split": 0.58836085,
+          "common": 0.58836085,
+          "delta": 0
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "B",
+          "split": 0.31340583,
+          "common": 0.31340583,
+          "delta": 0
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "R",
+          "split": 0.36326029,
+          "common": 0.36326029,
+          "delta": 0
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "G",
+          "split": 1.7433189,
+          "common": 1.7433189,
+          "delta": 0
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "B",
+          "split": 1.58050749,
+          "common": 1.58050749,
+          "delta": 0
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "R",
+          "split": 0.49741857,
+          "common": 0.49741857,
+          "delta": 0
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "G",
+          "split": 1.10938744,
+          "common": 1.10938744,
+          "delta": 0
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "B",
+          "split": 2.57053324,
+          "common": 2.57053324,
+          "delta": 0
+        }
+      ],
+      "evidence": {
+        "endCharge": 99.893636,
+        "boundaryEventCount": 39,
+        "boundaryEvents": [
+          {
+            "time": -0.165775,
+            "boundary": "capacity"
+          },
+          {
+            "time": -0.056684,
+            "boundary": "capacity"
+          },
+          {
+            "time": 0.056952,
+            "boundary": "capacity"
+          },
+          {
+            "time": 0.170588,
+            "boundary": "capacity"
+          },
+          {
+            "time": 0.284225,
+            "boundary": "capacity"
+          },
+          {
+            "time": 0.397861,
+            "boundary": "capacity"
+          },
+          {
+            "time": 0.511497,
+            "boundary": "capacity"
+          },
+          {
+            "time": 0.625134,
+            "boundary": "capacity"
+          },
+          {
+            "time": 0.73877,
+            "boundary": "capacity"
+          },
+          {
+            "time": 0.852406,
+            "boundary": "capacity"
+          }
+        ],
+        "chargeAtAcceptance": [
+          99.988981,
+          99.878382,
+          99.95007,
+          99.878142
+        ],
+        "segmentCount": 466
+      }
+    },
+    {
+      "index": 5,
+      "level": 100,
+      "pass": true,
+      "maxDelta": 0,
+      "worst": {
+        "point": "AC-1",
+        "channel": "R",
+        "delta": 0
+      },
+      "checks": [
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "R",
+          "split": 1.95803399,
+          "common": 1.95803399,
+          "delta": 0
+        },
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "G",
+          "split": 1.68547964,
+          "common": 1.68547964,
+          "delta": 0
+        },
+        {
+          "point": "AC-1",
+          "x": 17,
+          "y": 17,
+          "channel": "B",
+          "split": 0.9476263,
+          "common": 0.9476263,
+          "delta": 0
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "R",
+          "split": 1.64551095,
+          "common": 1.64551095,
+          "delta": 0
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "G",
+          "split": 0.58836085,
+          "common": 0.58836085,
+          "delta": 0
+        },
+        {
+          "point": "AC-2",
+          "x": 52,
+          "y": 29,
+          "channel": "B",
+          "split": 0.31340583,
+          "common": 0.31340583,
+          "delta": 0
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "R",
+          "split": 0.36326029,
+          "common": 0.36326029,
+          "delta": 0
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "G",
+          "split": 1.7433189,
+          "common": 1.7433189,
+          "delta": 0
+        },
+        {
+          "point": "AC-3",
+          "x": 87,
+          "y": 42,
+          "channel": "B",
+          "split": 1.58050749,
+          "common": 1.58050749,
+          "delta": 0
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "R",
+          "split": 0.49741857,
+          "common": 0.49741857,
+          "delta": 0
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "G",
+          "split": 1.10938744,
+          "common": 1.10938744,
+          "delta": 0
+        },
+        {
+          "point": "AC-4",
+          "x": 122,
+          "y": 67,
+          "channel": "B",
+          "split": 2.57053324,
+          "common": 2.57053324,
+          "delta": 0
+        }
+      ],
+      "evidence": {
+        "endCharge": 99.893636,
+        "boundaryEventCount": 213,
+        "boundaryEvents": [
+          {
+            "time": -19.951872,
+            "boundary": "capacity"
+          },
+          {
+            "time": -19.829412,
+            "boundary": "capacity"
+          },
+          {
+            "time": -19.715775,
+            "boundary": "capacity"
+          },
+          {
+            "time": -19.602139,
+            "boundary": "capacity"
+          },
+          {
+            "time": -19.488503,
+            "boundary": "capacity"
+          },
+          {
+            "time": -19.374866,
+            "boundary": "capacity"
+          },
+          {
+            "time": -19.26123,
+            "boundary": "capacity"
+          },
+          {
+            "time": -19.147594,
+            "boundary": "capacity"
+          },
+          {
+            "time": -19.033957,
+            "boundary": "capacity"
+          },
+          {
+            "time": -18.920321,
+            "boundary": "capacity"
+          }
+        ],
+        "chargeAtAcceptance": [
+          99.988981,
+          99.878382,
+          99.95007,
+          99.878142
+        ],
+        "segmentCount": 640
+      }
+    }
+  ],
+  "split": {
+    "zones": [
+      {
+        "id": "zone-1",
+        "label": "第 1 区 · 暖黄带",
+        "start": 0,
+        "end": 35,
+        "width": 35,
+        "height": 92,
+        "initial": 100,
+        "supply": 17,
+        "load": 20,
+        "evidence": {
+          "endCharge": 99.893636,
+          "boundaryEventCount": 213,
+          "boundaryEvents": [
+            {
+              "time": -19.951872,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.829412,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.715775,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.602139,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.488503,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.374866,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.26123,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.147594,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.033957,
+              "boundary": "capacity"
+            },
+            {
+              "time": -18.920321,
+              "boundary": "capacity"
+            }
+          ],
+          "chargeAtAcceptance": [
+            99.988981
+          ],
+          "segmentCount": 640
+        }
+      },
+      {
+        "id": "zone-2",
+        "label": "第 2 区 · 朱红带",
+        "start": 35,
+        "end": 70,
+        "width": 35,
+        "height": 92,
+        "initial": 100,
+        "supply": 17,
+        "load": 20,
+        "evidence": {
+          "endCharge": 99.893636,
+          "boundaryEventCount": 213,
+          "boundaryEvents": [
+            {
+              "time": -19.951872,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.829412,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.715775,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.602139,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.488503,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.374866,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.26123,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.147594,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.033957,
+              "boundary": "capacity"
+            },
+            {
+              "time": -18.920321,
+              "boundary": "capacity"
+            }
+          ],
+          "chargeAtAcceptance": [
+            99.878382
+          ],
+          "segmentCount": 640
+        }
+      },
+      {
+        "id": "zone-3",
+        "label": "第 3 区 · 青碧带",
+        "start": 70,
+        "end": 105,
+        "width": 35,
+        "height": 92,
+        "initial": 100,
+        "supply": 17,
+        "load": 20,
+        "evidence": {
+          "endCharge": 99.893636,
+          "boundaryEventCount": 213,
+          "boundaryEvents": [
+            {
+              "time": -19.951872,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.829412,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.715775,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.602139,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.488503,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.374866,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.26123,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.147594,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.033957,
+              "boundary": "capacity"
+            },
+            {
+              "time": -18.920321,
+              "boundary": "capacity"
+            }
+          ],
+          "chargeAtAcceptance": [
+            99.95007
+          ],
+          "segmentCount": 640
+        }
+      },
+      {
+        "id": "zone-4",
+        "label": "第 4 区 · 靛蓝带",
+        "start": 105,
+        "end": 140,
+        "width": 35,
+        "height": 92,
+        "initial": 100,
+        "supply": 17,
+        "load": 20,
+        "evidence": {
+          "endCharge": 99.893636,
+          "boundaryEventCount": 213,
+          "boundaryEvents": [
+            {
+              "time": -19.951872,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.829412,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.715775,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.602139,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.488503,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.374866,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.26123,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.147594,
+              "boundary": "capacity"
+            },
+            {
+              "time": -19.033957,
+              "boundary": "capacity"
+            },
+            {
+              "time": -18.920321,
+              "boundary": "capacity"
+            }
+          ],
+          "chargeAtAcceptance": [
+            99.878142
+          ],
+          "segmentCount": 640
+        }
+      }
+    ]
+  }
+}

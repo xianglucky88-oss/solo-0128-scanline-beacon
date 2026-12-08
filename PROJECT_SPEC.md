@@ -34,3 +34,12 @@
 - 横向分区必须完整覆盖画幅。参见 `node tools/check.js burst_partition`。
 - 整数周期曝光消除异步差异。参见 `node tools/check.js burst_period`。
 - 抖动风险与零抖动对比。参见 `node tools/check.js burst_jitter`。
+
+## 共轨预充档签发
+
+固定机位为共轨 LED 墙签发最低预充档。相机、扫描及画面固定，工单指定上电时刻、容量、恒定补给和离散预充档；同轨所有亮组按固定负载耗电，与颜色无关。电量在零至容量内连续变化，净供耗反向才离开所停边界（边界饱和钳制）。各色在自身门槛及以下不发光，门槛至满电倍率线性增至一。逐行对曝光内所属扫描组的真实发光积分，时间轴从上电时刻起算，含开拍前负载影响。拆轨对照按横向各区独立电源及初值计算，沿原非负色值和增益、曝光及底光。取验收点逐色“编码前拆轨值减共轨值”均不超工单下降量的最低档签发；交付共轨图与各区拆轨图；最高档失败则保留已逐档打开/写出的图。不同预充档可因电量到达同一边界而产生相同读数，选择仍取最低合格档。旧模式（条纹预测与分区连拍）照常。
+
+- 最低合格档选择、边界等价读数与失败保留。参见 `node tools/check.js precharge`。
+- 工单执行与图像产物：`node tools/precharge.js`（默认写入 `artifacts/precharge/`，支持 `--order`、`--out`）。
+- 领域模块：`domain/rail.js`（电量轨迹、边界钳制、倍率与解析积分）、`domain/precharge-order.js`（内置工单）、`domain/precharge.js`（校验、逐档验收、成像）；Node PNG 编码见 `tools/png-write.js`，交付编排见 `tools/precharge-deliver.js`。
+- HTTP：`GET /api/scanline-beacon/precharge-order`、`POST /api/scanline-beacon/precharge`；页面 `/web/precharge.html`。

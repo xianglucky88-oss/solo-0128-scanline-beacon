@@ -3,7 +3,8 @@ const types = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=
 const root = new URL('../', import.meta.url);
 export async function staticFile(path, response) {
   const name = path === '/' ? 'web/index.html' : path.slice(1);
-  if (!/^(?:(?:web|domain)\/[a-z][a-z0-9-]*\.(?:js|css))$/.test(name) && name !== 'web/index.html') return false;
+  const htmlAllowed = name === 'web/index.html' || name === 'web/precharge.html';
+  if (!/^(?:(?:web|domain)\/[a-z][a-z0-9-]*\.(?:js|css))$/.test(name) && !htmlAllowed) return false;
   let file;
   try { file = await readFile(new URL(name, root)); }
   catch (error) { if (error.code === 'ENOENT') return false; throw error; }

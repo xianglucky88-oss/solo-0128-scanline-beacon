@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>共轨预充档签发 · 频闪条纹台</title><link rel="stylesheet" href="/web/style.css"><style>.zone-row{display:flex;gap:14px;flex-wrap:wrap}.zone-figure{margin:0;flex:1 1 150px;min-width:140px}.zone-figure canvas{width:auto;max-width:100%;height:240px}.zone-figure figcaption{color:var(--muted);font-size:.85rem;margin-top:6px;line-height:1.5}.tier-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.tier-cell{border:1px solid var(--border);border-radius:8px;padding:8px;background:#0e151c}.tier-cell canvas{width:100%;height:auto}.tier-cell .cap{font-size:.82rem;margin-top:6px;display:flex;justify-content:space-between;gap:6px}.badge{display:inline-block;padding:.15em .6em;border-radius:999px;font-size:.85rem;font-weight:650}.badge.ok{background:#1f5c4d;color:#c9f5e8}.badge.no{background:#5c2727;color:#ffd2c8}.verdict{font-size:1.05rem;line-height:1.7}.verdict strong{color:var(--accent)}.muted{color:var(--muted)}</style></head>
+<body><header><h1>共轨 LED 墙 · 最低预充档签发</h1><p>固定机位：相机、扫描与时序画面锁定。按工单的上电时刻、容量、恒定补给与离散预充档，逐行积分曝光内真实发光（含开拍前负载），在验收点逐色比对编码前拆轨值与共轨值，签发不超过工单下降量的最低档。</p><p><a href="/web/index.html" style="color:var(--accent)">← 返回频闪条纹台</a></p></header>
+<main>
+  <section class="wide" aria-labelledby="run"><h2 id="run">工单执行</h2><div class="actions"><button class="primary" id="run-order">运行内置工单</button><label class="file">导入工单 JSON<input type="file" id="order-file" accept=".json,application/json"></label><button id="export-common" disabled>导出共轨 PNG</button><button id="export-split" disabled>导出拆轨 PNG</button></div><div id="verdict" class="verdict">尚未运行。</div><p id="state" role="status" aria-live="polite"></p></section>
+  <section aria-labelledby="common"><h2 id="common">共轨图 · 签发档</h2><canvas id="common-canvas" width="140" height="92" class="raster" role="img" aria-label="签发档共轨成像"></canvas><p class="muted" id="common-cap"></p></section>
+  <section aria-labelledby="split"><h2 id="split">拆轨对照图 · 各区独立电源</h2><canvas id="split-canvas" width="140" height="92" class="raster" role="img" aria-label="拆轨对照合成成像"></canvas><p class="muted" id="split-cap"></p></section>
+  <section class="wide" aria-labelledby="tiers"><h2 id="tiers">离散预充档逐档共轨图</h2><div id="tier-row" class="tier-row"></div></section>
+  <section class="wide" aria-labelledby="zones"><h2 id="zones">各区拆轨图</h2><div id="zone-row" class="zone-row"></div></section>
+  <section class="wide" aria-labelledby="table"><h2 id="table">验收点逐色证据（编码前线性值）</h2><div id="evidence" style="max-height:420px;overflow:auto"></div></section>
+</main>
+<script type="module" src="/web/precharge.js"></script></body></html>
