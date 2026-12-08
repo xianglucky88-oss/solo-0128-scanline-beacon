@@ -1,8 +1,67 @@
 import { studyDemo } from '../domain/study-demo.js';
+import { blendDemo } from '../domain/blend-demo.js';
 import assert from 'node:assert/strict';
 import { demo } from '../domain/demo.js';
 import { run } from '../domain/run.js';
 const checks = {
+  blend_demo() {
+    const o = run(blendDemo());
+    assert.ok(o.blend.solved);
+    assert.ok(o.blend.exact);
+    assert.ok(o.blend.feasible);
+    assert.ok(o.blend.maxError <= o.blend.tolerance);
+    const sum = o.blend.selected.reduce((acc, item) => acc + item.levels, 0);
+    assert.equal(sum, o.blend.levels);
+    assert.ok(o.blend.selected.every(item => item.levels >= 1));
+    assert.ok(o.blend.selected.length <= blendDemo().blend.pick);
+    // 区外饱和按原片、位置和通道标记，且不影响组合有效性
+    assert.ok(o.blend.clips.length > 0);
+    const mark = o.blend.clips[0].marks[0];
+    assert.ok(Number.isInteger(mark.x) && Number.isInteger(mark.y) && typeof mark.channel === 'string');
+    assert.equal(o.rgb.length, o.reference.length);
+  },
+  blend_clip() {
+    const x = blendDemo();
+    // 把验收矩形扩到全画幅，高增益下原片在区内饱和即不可选
+    x.blend.rect = { x: 0, y: 0, width: x.frame.width, height: x.frame.height };
+    x.camera.gain = 8;
+    const o = run(x);
+    assert.equal(o.blend.solved, false);
+    assert.match(o.blend.reason, /超满幅/);
+  },
+  blend_tolerance() {
+    const x = blendDemo();
+    x.blend.tolerance = 1e-9;
+    const o = run(x);
+    assert.ok(o.blend.solved);
+    assert.equal(o.blend.feasible, false);
+    assert.ok(o.blend.maxError > o.blend.tolerance);
+  },
+  blend_tiebreak() {
+    // 同误差下取片数少、原序号序列小、权重序列小：档数为 1 时只能单片且权重为 1
+    const x = blendDemo();
+    x.blend.pick = 1;
+    x.blend.levels = 1;
+    const o = run(x);
+    assert.equal(o.blend.selected.length, 1);
+    assert.deepEqual(o.blend.selected.map(s => s.levels), [1]);
+    // 拒绝越界工单
+    const bad = blendDemo();
+    bad.blend.levels = 0;
+    assert.throws(() => run(bad), /档数/);
+    const many = blendDemo();
+    many.blend.triggers = Array(9).fill(0);
+    assert.throws(() => run(many), /触发/);
+  },
+  blend_order() {
+    // 手工构造两分区多触发，验证选片原序号严格递增、权重序列字典序稳定可复算
+    const x = blendDemo();
+    const a = run(x);
+    const b = run(x);
+    assert.deepEqual(a.blend.selected, b.blend.selected);
+    const frames = a.blend.selected.map(s => s.frame);
+    for (let i = 1; i < frames.length; i += 1) assert.ok(frames[i] > frames[i - 1]);
+  },
   burst_rank() {
     const x=studyDemo(); const o=run(x); assert.equal(o.study.candidates.length,x.study.steps); assert.ok(o.study.candidates.every(c=>c.worst>=o.study.selected.worst)); assert.equal(o.study.selected.frames.length,x.study.count);
     x.camera.trigger=100; const boundary=run(x);

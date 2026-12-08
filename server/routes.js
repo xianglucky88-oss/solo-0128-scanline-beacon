@@ -1,4 +1,5 @@
 import { studyDemo } from '../domain/study-demo.js';
+import { blendDemo } from '../domain/blend-demo.js';
 import { staticFile } from './static.js';
 import { body } from './body.js';
 import { json } from './reply.js';
@@ -9,6 +10,7 @@ export async function route(request, response) {
   const path = request.url.split('?')[0];
   const base = `/api/${spec.slug}`;
   if (request.method === 'GET' && path === `${base}/study-demo`) return json(response, 200, studyDemo());
+  if (request.method === 'GET' && path === `${base}/blend-demo`) return json(response, 200, blendDemo());
   if (request.method === 'GET' && path === `${base}/demo`) return json(response, 200, demo());
   if (request.method === 'POST' && path === `${base}/run`) {
     const input = await body(request);

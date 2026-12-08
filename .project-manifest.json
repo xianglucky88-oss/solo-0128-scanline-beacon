@@ -228,6 +228,74 @@
         "burst_zero",
         "burst_partition"
       ]
+    },
+    {
+      "id": "blend-input",
+      "path": "domain/blend-input.js",
+      "responsibility": "校验叠合工单的分区、至多八个触发、选片上限、总权重档数、验收矩形与线性色差上限",
+      "used_by": [
+        "blend_demo",
+        "blend_clip",
+        "blend_tolerance",
+        "blend_tiebreak",
+        "blend_order"
+      ]
+    },
+    {
+      "id": "blend-frames",
+      "path": "domain/blend-frames.js",
+      "responsibility": "按真实亮窗、逐行曝光、原增益与底光产生原片线性读数并记录区内/区外饱和",
+      "used_by": [
+        "blend_demo",
+        "blend_clip"
+      ]
+    },
+    {
+      "id": "blend-reference",
+      "path": "domain/blend-reference.js",
+      "responsibility": "用相同图案、相机和传感限幅，灯取理想平均，产生叠合参照",
+      "used_by": [
+        "blend_demo",
+        "blend_tolerance"
+      ]
+    },
+    {
+      "id": "blend-search",
+      "path": "domain/blend-search.js",
+      "responsibility": "分支定界搜索整数档权重组合，按误差最小、片数少、序号与权重序列小排序并报无解之因",
+      "used_by": [
+        "blend_demo",
+        "blend_tolerance",
+        "blend_tiebreak",
+        "blend_order"
+      ]
+    },
+    {
+      "id": "blend-encode",
+      "path": "domain/blend-encode.js",
+      "responsibility": "在线性域按档数叠合后才编码屏幕 RGB，并整理区外饱和标记",
+      "used_by": [
+        "blend_demo",
+        "blend_order"
+      ]
+    },
+    {
+      "id": "blend",
+      "path": "domain/blend.js",
+      "responsibility": "装配并执行整数档叠合业务流程",
+      "used_by": [
+        "blend_demo",
+        "blend_clip",
+        "blend_tolerance",
+        "blend_tiebreak",
+        "blend_order"
+      ]
+    },
+    {
+      "id": "blend-demo",
+      "path": "domain/blend-demo.js",
+      "responsibility": "提供完整叠合工单示例输入",
+      "used_by": []
     }
   ],
   "workflows": [
@@ -500,6 +568,95 @@
         "burst-metrics",
         "zone-rows"
       ]
+    },
+    {
+      "id": "blend_demo",
+      "name": "整数档叠合给出可行组合并标记区外饱和",
+      "entry": "叠合工单 JSON / POST 计算接口",
+      "success": "整数档叠合给出可行组合并标记区外饱和",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js blend_demo",
+      "steps": [
+        "以叠合工单进入 run",
+        "使用 blend-input、blend-frames、blend-reference、blend-search、blend-encode 核对整数档叠合"
+      ],
+      "module_ids": [
+        "blend-input",
+        "blend-frames",
+        "blend-reference",
+        "blend-search",
+        "blend-encode",
+        "blend"
+      ]
+    },
+    {
+      "id": "blend_clip",
+      "name": "验收区内超满幅则组合无效并报因",
+      "entry": "叠合工单 JSON / POST 计算接口",
+      "success": "验收区内超满幅则组合无效并报因",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js blend_clip",
+      "steps": [
+        "以高增益叠合工单进入 run",
+        "使用 blend-frames、blend-search 核对区内饱和使全部原片不可选"
+      ],
+      "module_ids": [
+        "blend-input",
+        "blend-frames",
+        "blend-search",
+        "blend"
+      ]
+    },
+    {
+      "id": "blend_tolerance",
+      "name": "色差超上限标记不可行但仍给最优组合",
+      "entry": "叠合工单 JSON / POST 计算接口",
+      "success": "色差超上限标记不可行但仍给最优组合",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js blend_tolerance",
+      "steps": [
+        "以极严色差上限的叠合工单进入 run",
+        "使用 blend-reference、blend-search 核对 feasible 标记与最大色差"
+      ],
+      "module_ids": [
+        "blend-reference",
+        "blend-search",
+        "blend"
+      ]
+    },
+    {
+      "id": "blend_tiebreak",
+      "name": "并列时取片数少、序号小、权重序列小并拒绝越界",
+      "entry": "叠合工单 JSON / POST 计算接口",
+      "success": "并列时取片数少、序号小、权重序列小并拒绝越界",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js blend_tiebreak",
+      "steps": [
+        "以单档工单与越界工单进入 run",
+        "使用 blend-input、blend-search 核对并列裁决与输入校验"
+      ],
+      "module_ids": [
+        "blend-input",
+        "blend-search",
+        "blend"
+      ]
+    },
+    {
+      "id": "blend_order",
+      "name": "选片序号严格递增且结果可复现",
+      "entry": "叠合工单 JSON / POST 计算接口",
+      "success": "选片序号严格递增且结果可复现",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js blend_order",
+      "steps": [
+        "重复执行同一叠合工单",
+        "使用 blend-search、blend-encode 核对选片顺序与结果稳定性"
+      ],
+      "module_ids": [
+        "blend-search",
+        "blend-encode",
+        "blend"
+      ]
     }
   ],
   "complexity": {
@@ -578,6 +735,31 @@
         "id": "burst_jitter",
         "workflow_id": "burst_jitter",
         "description": "抖动风险与零抖动对比"
+      },
+      {
+        "id": "blend_demo",
+        "workflow_id": "blend_demo",
+        "description": "整数档叠合给出可行组合并标记区外饱和"
+      },
+      {
+        "id": "blend_clip",
+        "workflow_id": "blend_clip",
+        "description": "验收区内超满幅则组合无效并报因"
+      },
+      {
+        "id": "blend_tolerance",
+        "workflow_id": "blend_tolerance",
+        "description": "色差超上限标记不可行但仍给最优组合"
+      },
+      {
+        "id": "blend_tiebreak",
+        "workflow_id": "blend_tiebreak",
+        "description": "并列时取片数少、序号小、权重序列小并拒绝越界"
+      },
+      {
+        "id": "blend_order",
+        "workflow_id": "blend_order",
+        "description": "选片序号严格递增且结果可复现"
       }
     ]
   }

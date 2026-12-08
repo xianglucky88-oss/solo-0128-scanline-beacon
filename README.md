@@ -16,6 +16,8 @@ npm start
 
 用 `GET /api/scanline-beacon/demo` 取得有版本号的完整示例。`POST /api/scanline-beacon/run` 读取同格式 JSON，交付结果和过程证据。HTTP 结果里的像素或音频字节以数组表达。请求体和本地导入上限为 4 MB。
 
+`GET /api/scanline-beacon/study-demo` 提供分区连拍进阶示例，`GET /api/scanline-beacon/blend-demo` 提供整数档叠合工单示例；二者都可直接交回 `POST /api/scanline-beacon/run`。叠合工单放在输入的 `blend` 字段，按总权重档数混合多张原片的线性传感读数，叠合后才编码，并对区外饱和按原片、位置和通道标记。
+
 `npm run check` 按生产运算入口执行有界算例。自动化测试套件暂缓。业务细节见 `PROJECT_SPEC.md`。
 
 ## 分区连拍相位规划

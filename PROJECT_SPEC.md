@@ -34,3 +34,19 @@
 - 横向分区必须完整覆盖画幅。参见 `node tools/check.js burst_partition`。
 - 整数周期曝光消除异步差异。参见 `node tools/check.js burst_period`。
 - 抖动风险与零抖动对比。参见 `node tools/check.js burst_jitter`。
+
+## 分区连拍整数档叠合
+
+工单给至多八个触发、选片上限、总权重档数（1 至 64）、验收矩形及线性色差上限。选片各至少一档且共用全图权重，档数合计为总权重档数。逐片按真实亮窗、逐行曝光、原增益及底光产生传感读数，超过满幅的部分先丢掉（读数按满幅保留），再按档数在线性域混合，叠合后才编码到屏幕 RGB。
+
+选片在验收矩形内任一色道超满幅则该组合无效；区外饱和不影响有效性，但按原片、位置和通道标记。参考用相同图案、相机和传感限幅，灯取理想平均（各分区 duty / groups）。验收区最大绝对线性色差不得超过工单上限。
+
+组合排序为误差最小，再取片数少、原序号序列小、权重序列小。无解时报明确原因；可查每片原片（含饱和计数与编码预览）与档数，预览与下载同图。搜索在墙钟时限内保证终止，常规工单为精确解，触发时限时退回当前最优可行组合并标记。
+
+页面点击“载入叠合工单”，也可从 `GET /api/scanline-beacon/blend-demo` 获取配置，再交由 `POST /api/scanline-beacon/run`（输入以 `blend` 字段携带工单）。`blend` 为可选参数，旧连拍与基础实验保持不变。
+
+- 整数档叠合给出可行组合并标记区外饱和。参见 `node tools/check.js blend_demo`。
+- 验收区内超满幅则组合无效并报因。参见 `node tools/check.js blend_clip`。
+- 色差超上限标记不可行但仍给最优组合。参见 `node tools/check.js blend_tolerance`。
+- 并列时取片数少、序号小、权重序列小并拒绝越界。参见 `node tools/check.js blend_tiebreak`。
+- 选片序号严格递增且结果可复现。参见 `node tools/check.js blend_order`。

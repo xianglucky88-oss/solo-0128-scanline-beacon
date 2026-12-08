@@ -1,4 +1,5 @@
 import { mountStudy, paintStudy } from './study-view.js';
+import { mountBlend, paintBlend } from './blend-view.js';
 import { demo } from '../domain/demo.js';
 import { handles } from './handles.js';
 import { readEditor, updateEditor, imported } from './editor.js';
@@ -22,8 +23,10 @@ async function submit(proposed, replace = false) {
     if (replace) updateEditor(ui.editor, input);
     session.accept(value);
     status(paint(ui, value));
-    showRows(ui.evidence, value.rows);
+    if (value.rows) showRows(ui.evidence, value.rows);
+    else showRows(ui.evidence, []);
     paintStudy(value.study);
+    paintBlend(value.blend);
     ui.save.disabled = false;
     ui.asset.disabled = false;
   } catch (error) {
@@ -44,4 +47,5 @@ ui.save.addEventListener('click', () => saveInput(session.read().input, spec.slu
 ui.asset.addEventListener('click', () => saveAsset(ui, session.read()));
 mount(ui, () => session.read(), input => submit(input, true));
 mountStudy(input => submit(input, true));
+mountBlend(input => submit(input, true));
 await submit(demo(), true);

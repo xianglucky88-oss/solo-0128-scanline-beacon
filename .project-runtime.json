@@ -71,6 +71,26 @@
     {
       "workflow_id": "burst_jitter",
       "command": "node tools/check.js burst_jitter"
+    },
+    {
+      "workflow_id": "blend_demo",
+      "command": "node tools/check.js blend_demo"
+    },
+    {
+      "workflow_id": "blend_clip",
+      "command": "node tools/check.js blend_clip"
+    },
+    {
+      "workflow_id": "blend_tolerance",
+      "command": "node tools/check.js blend_tolerance"
+    },
+    {
+      "workflow_id": "blend_tiebreak",
+      "command": "node tools/check.js blend_tiebreak"
+    },
+    {
+      "workflow_id": "blend_order",
+      "command": "node tools/check.js blend_order"
     }
   ]
 }
