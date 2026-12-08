@@ -2,7 +2,9 @@ import { studyDemo } from '../domain/study-demo.js';
 import assert from 'node:assert/strict';
 import { demo } from '../domain/demo.js';
 import { run } from '../domain/run.js';
+import * as recoveryChecks from './recovery-checks.js';
 const checks = {
+  ...Object.fromEntries(Object.entries(recoveryChecks).map(([name, fn]) => [name, fn])),
   burst_rank() {
     const x=studyDemo(); const o=run(x); assert.equal(o.study.candidates.length,x.study.steps); assert.ok(o.study.candidates.every(c=>c.worst>=o.study.selected.worst)); assert.equal(o.study.selected.frames.length,x.study.count);
     x.camera.trigger=100; const boundary=run(x);
