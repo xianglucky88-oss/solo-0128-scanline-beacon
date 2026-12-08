@@ -13,4 +13,7 @@ const { demo } = await import('../domain/demo.js');
 run(demo());
 const { studyDemo } = await import('../domain/study-demo.js');
 run(studyDemo());
+const { calibrate } = await import('../domain/calibration.js');
+const { calibrationDemo } = await import('../domain/calibration-demo.js');
+calibrate(calibrationDemo());
 console.log('构建检查通过，示例输入可执行');
